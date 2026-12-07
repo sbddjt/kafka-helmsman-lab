@@ -4,6 +4,7 @@ import json
 config = {
     "bootstrap.servers": "localhost:19092",
     "acks": "all",
+    "message.timeout.ms": 10000,
 }
 
 producer = Producer(config)
@@ -16,9 +17,18 @@ vehicle = {
 }
 
 vehicle_json = json.dumps(vehicle)
+
+def delivery_report(err, msg):
+    if err is not None:
+        print("전송 실패", err)
+    else:
+        print("전송 성공")
+        print("Partition:", msg.partition())
+        print("Offset:", msg.offset())
 producer.produce(
     topic = "freshness-lab",
     key = vehicle["vehicle_id"],
-    value = vehicle_json
+    value = vehicle_json,
+    callback = delivery_report
 )
 producer.flush()

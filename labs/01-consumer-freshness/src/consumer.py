@@ -11,7 +11,7 @@ consumer = Consumer(config)
 consumer.subscribe(["freshness-lab"])
 
 try:
-    msg = consumer.poll(5.0)
+    msg = consumer.poll(30.0)
 
     if msg is None:
         print("메시지가 없습니다.")
@@ -23,5 +23,8 @@ try:
         print("Offset:", msg.offset())
         print("Timestamp:", msg.timestamp())
         print("Value:", msg.value().decode("utf-8"))
+
+        consumer.commit(message=msg, asynchronous=False)
+        print("Commit 성공")
 finally:
     consumer.close()
