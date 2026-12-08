@@ -280,3 +280,26 @@ Python으로 Consumer Lag와 Record Timestamp를 이용해 Freshness 계산 함�
 ![alt text](image-18.png)
 
 ![alt text](image-19.png)
+
+![alt text](image-20.png)
+
+![alt text](image-21.png)
+
+![alt text](image-22.png)
+
+![alt text](image-23.png)
+
+![alt text](image-24.png)
+
+![alt text](image-25.png)
+
+![alt text](image-26.png)
+
+![alt text](image-27.png)
+
+실제 retention으로 삭제된 것을 모방하고 실험
+auto.offset.reset 기능으로 consumer는 알아서 소비 위치를 복구함, 삭제된 데이터는 어쩔수없는 한계
+
+retention 기간을 충분히 설정, lag 모니터링, freshness 모니터링, altering, 외부 스토리지에 원본 저장, auto offset reset = error 등으로 예방 가능
+
+Freshness Tracker는 데이터 유실을 직접 막는 도구가 아니라, 데이터 유실이 발생하기 전에 위험을 발견할 수 있도록 도와주는 도구
